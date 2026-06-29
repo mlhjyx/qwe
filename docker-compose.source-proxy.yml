@@ -1,0 +1,26 @@
+services:
+  aitoearn-source-proxy:
+    image: nginx:alpine
+    container_name: aitoearn-source-proxy
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8080:80"
+      - "7001:80"
+      - "9000:9000"
+    volumes:
+      - ./nginx/source-dev.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - aitoearn-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost/_nhealth"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  aitoearn-network:
+    external: true
+    name: aitoearn-network

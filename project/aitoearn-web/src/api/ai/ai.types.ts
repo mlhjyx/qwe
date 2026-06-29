@@ -157,7 +157,7 @@ export interface VideoModelInfo {
     aspectRatio?: string
     duration?: number
   }
-  pricing: VideoModelPricing[]
+  pricing?: VideoModelPricing[]
 }
 
 /**
